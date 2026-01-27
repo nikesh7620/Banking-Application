@@ -1,0 +1,118 @@
+/* =====================================
+   Bank Login UI (Indian Banking Style)
+   ===================================== */
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Card */
+.bank-login-card {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 40px 35px;
+    border-radius: 14px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35);
+}
+
+/* Header */
+.bank-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.bank-logo {
+    font-size: 42px;
+    color: #1e40af;
+}
+
+.bank-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.bank-subtitle {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+/* Inputs */
+.input-group {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #1e40af;
+}
+
+.form-control {
+    height: 44px;
+    border-radius: 10px;
+    padding-left: 40px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.95rem;
+}
+
+.form-control:focus {
+    border-color: #1e40af;
+    box-shadow: 0 0 8px rgba(30, 64, 175, 0.25);
+}
+
+/* Login Button */
+.btn-bank-login {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    color: #ffffff;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+}
+
+.btn-bank-login:hover {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+}
+
+/* Extra Options */
+.create-account {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.create-account a {
+    margin-left: 4px;
+    font-weight: 600;
+    color: #1e40af;
+    text-decoration: none;
+}
+
+.create-account a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+.bank-footer {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* Remove Bootstrap ! icon for invalid inputs */
+.form-control.is-invalid {
+    background-image: none !important;
+}
