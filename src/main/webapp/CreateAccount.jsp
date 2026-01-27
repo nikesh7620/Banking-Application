@@ -129,7 +129,7 @@
             <input type="text" name="mobile" id="mobile" class="form-control"
                    placeholder="Mobile Number" maxlength="10"
                    value="<%= mobileVal != null ? mobileVal : "" %>">
-            <div class="invalid-feedback" id="mobileError">Mobile number must contain exactly 10 digits</div>
+            <div class="invalid-feedback" id="mobileError">Please enter a 10-digit mobile number.</div>
         </div>
 
         <!-- Aadhaar -->
@@ -138,7 +138,7 @@
             <input type="text" name="aadhaar" id="aadhaar" class="form-control"
                    placeholder="Aadhaar ID" maxlength="12"
                    value="<%= aadhaarVal != null ? aadhaarVal : "" %>">
-            <div class="invalid-feedback" id="aadhaarError">Aadhaar number must contain exactly 12 digits</div>
+            <div class="invalid-feedback" id="aadhaarError">Aadhaar number must be a 12-digit number.</div>
         </div>
 
         <!-- Password -->
