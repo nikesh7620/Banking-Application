@@ -224,13 +224,13 @@
         const mobileVal = mobile.value.trim();
         if (!firstInvalid) {
             if (mobileVal === '') { mobileError.textContent = "Mobile number is required"; mobile.classList.add("is-invalid"); firstInvalid = mobile; }
-            else if (!/^\d{10}$/.test(mobileVal)) { mobileError.textContent = "Mobile number must contain exactly 10 digits"; mobile.classList.add("is-invalid"); firstInvalid = mobile; }
+            else if (!/^\d{10}$/.test(mobileVal)) { mobileError.textContent = "Please enter a 10-digit mobile number."; mobile.classList.add("is-invalid"); firstInvalid = mobile; }
         }
 
         const aadhaarVal = aadhaar.value.trim();
         if (!firstInvalid) {
             if (aadhaarVal === '') { aadhaarError.textContent = "Aadhaar number is required"; aadhaar.classList.add("is-invalid"); firstInvalid = aadhaar; }
-            else if (!/^\d{12}$/.test(aadhaarVal)) { aadhaarError.textContent = "Aadhaar number must contain exactly 12 digits"; aadhaar.classList.add("is-invalid"); firstInvalid = aadhaar; }
+            else if (!/^\d{12}$/.test(aadhaarVal)) { aadhaarError.textContent = "Aadhaar number must be a 12-digit number."; aadhaar.classList.add("is-invalid"); firstInvalid = aadhaar; }
         }
 
         const passwordVal = passwordField.value.trim();
