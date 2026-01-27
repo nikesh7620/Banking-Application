@@ -114,18 +114,21 @@ public class UploadDocuments extends HttpServlet {
     }
 
     // -------------------- AS400 connection --------------------
-    private AS400 getAS400System() {
-        String host = System.getenv("AS400_HOST");
-        String user = System.getenv("AS400_USER");
-        String password = System.getenv("AS400_PASSWORD");
+private AS400 getAS400System() {
+    String host = System.getProperty("AS400_HOST");
+    String user = System.getProperty("AS400_USER");
+    String password = System.getProperty("AS400_PASSWORD");
 
-        if (host == null || user == null || password == null) {
-            throw new RuntimeException("AS400 credentials missing");
-        }
+    if (host == null) host = System.getenv("AS400_HOST");
+    if (user == null) user = System.getenv("AS400_USER");
+    if (password == null) password = System.getenv("AS400_PASSWORD");
 
-        return new AS400(host, user, password);
+    if (host == null || user == null || password == null) {
+        throw new RuntimeException("AS400 credentials missing");
     }
 
+    return new AS400(host, user, password);
+}
     // -------------------- Create XML --------------------
     private String createAccountXML(String accountNumber) throws Exception {
         DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
