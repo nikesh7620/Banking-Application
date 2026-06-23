@@ -28,11 +28,30 @@ public class LoadDashboardData extends HttpServlet {
             return;
         }
 
-        String custQuery = "SELECT accnbr, cname, acctyp, crtdt, status FROM NIKESHM1.CUSTMST ORDER BY Accnbr";
+        // 👉 Get accountType from request (dropdown or parameter)
+        String accountType = request.getParameter("accountType");
+        session.setAttribute("selectedAccountType", accountType);
+
+        String custQuery;
+
+        // 👉 If accountType is selected, filter data
+        if (accountType != null && !accountType.trim().isEmpty()) {
+            custQuery = "SELECT accnbr, cname, acctyp, crtdt, status " +
+                        "FROM NIKESHM1.CUSTMST WHERE acctyp = ? ORDER BY accnbr";
+        } else {
+            custQuery = "SELECT accnbr, cname, acctyp, crtdt, status " +
+                        "FROM NIKESHM1.CUSTMST ORDER BY accnbr";
+        }
 
         try (Connection conn = As400Connection.getConnection();
-             PreparedStatement custPs = conn.prepareStatement(custQuery);
-             ResultSet custRs = custPs.executeQuery()) {
+             PreparedStatement custPs = conn.prepareStatement(custQuery)) {
+
+            // 👉 Set parameter if filtering
+            if (accountType != null && !accountType.trim().isEmpty()) {
+                custPs.setString(1, accountType);
+            }
+
+            ResultSet custRs = custPs.executeQuery();
 
             List<Map<String, String>> accounts = new ArrayList<>();
             while (custRs.next()) {

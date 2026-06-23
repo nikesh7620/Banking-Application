@@ -13,10 +13,17 @@ public class GetClientDetails extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        doPost(request, response);
+    }
+
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
         String accountNumber = request.getParameter("accountNumber");
+        System.out.println("Dashboard Account Number = [" + accountNumber + "]");
         HttpSession session = request.getSession();
 
         // Clear previous session attributes except accountNumber (we may want to keep it if not found)

@@ -62,7 +62,7 @@
                     <input type="text" class="form-control input-light" name="accountNumber" id="accountNumber" maxlength="6"
                            pattern="[A-Za-z0-9]{1,6}"
                            value="<%= session.getAttribute("accountNumber") != null ? session.getAttribute("accountNumber") : "" %>"
-                           oninput="this.value=this.value.toUpperCase()">
+                           oninput="this.value=this.value.toUpperCase()"autofocus>
                     <div class="field-error" id="clientError">
                         <%= session.getAttribute("clientError") != null ? session.getAttribute("clientError") : "" %>
                     </div>
@@ -188,8 +188,7 @@
                 <button type="submit" class="btn btn-primary btn-sm">Fetch Client Details</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="clearBtn">Clear</button>
             </div>
-
-            <%
+                        <%
                 // Clear session attributes after showing
                 String[] attrs = { "accountNumber","clientError","fullName","dob","phone","email","gender",
                                    "addressLine1","addressLine2","addressLine3","pincode","city","state",
@@ -240,6 +239,7 @@
         accountNumber.value = "";
         clientError.textContent = "";
         readonlyInputs.forEach(i => i.value = "");
+        accountNumber.focus();
     });
 </script>
 

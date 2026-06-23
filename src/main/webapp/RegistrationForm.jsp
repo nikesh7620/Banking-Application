@@ -18,7 +18,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <!-- Use DisplayClient.css -->
     <link rel="stylesheet" href="DisplayClient.css" />
     <style>
         #pageLoader {
@@ -37,7 +36,6 @@
             text-align: center;
         }
 
-        /* 4-dot bouncing animation */
         .fountainG {
             display: inline-block;
             width: 18px;
@@ -46,7 +44,6 @@
             border-radius: 50%;
             animation: bounce 1.5s infinite ease-in-out;
         }
-
         .fountainG:nth-child(1) { background-color: #0f172a; animation-delay: 0s; }
         .fountainG:nth-child(2) { background-color: #1e3a8a; animation-delay: 0.2s; }
         .fountainG:nth-child(3) { background-color: #0f172a; animation-delay: 0.4s; }
@@ -62,6 +59,98 @@
             font-family: sans-serif;
             color: #1e3a8a;
             font-size: 1.1rem;
+        }
+
+        /* ==============================
+           ID DOCUMENT UPLOAD STYLES
+        ============================== */
+        #idDocumentUploadSection {
+            display: none;
+            margin-top: 12px;
+        }
+
+        .upload-box {
+            border: 2px dashed #0a6ebd;
+            border-radius: 8px;
+            padding: 18px 15px;
+            text-align: center;
+            background: #e8f6ff;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+            position: relative;
+        }
+
+        .upload-box:hover {
+            background: #d0ecff;
+            border-color: #074f8c;
+        }
+
+        .upload-box i {
+            font-size: 28px;
+            color: #0a6ebd;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .upload-box p {
+            margin: 0;
+            font-size: 13px;
+            color: #003b66;
+            font-weight: 600;
+        }
+
+        .upload-box span {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .upload-box input[type="file"] {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        #filePreview {
+            margin-top: 10px;
+            display: none;
+        }
+
+        #filePreview .file-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f0f9ff;
+            border: 1px solid #bcdffc;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 13px;
+            color: #003b66;
+        }
+
+        #filePreview .file-info i {
+            font-size: 20px;
+            color: #0a6ebd;
+        }
+
+        #filePreview .file-info .remove-file {
+            margin-left: auto;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #filePreview .file-info .remove-file:hover {
+            color: #a71d2a;
+        }
+
+        #uploadDocLabel {
+            font-weight: 600;
+            font-size: 14px;
+            color: #003b66;
+            margin-bottom: 5px;
+            display: block;
         }
     </style>
 </head>
@@ -105,7 +194,7 @@
             <h1 class="form-title">Add New Client</h1>
         </div>
 
-        <form action="RegistrationForm" method="post" novalidate>
+        <form action="RegistrationForm" method="post" enctype="multipart/form-data" novalidate>
             <input type="hidden" name="redirectPage" value="RegistrationForm.jsp"/>
             <input type="hidden" name="pgmname" value="add"/>
             
@@ -126,13 +215,12 @@
         <div class="field-error" id="dobError"></div>
     </div>
 </div>
+
     <!-- Phone & Email -->
 <div class="row mb-3">
-    <!-- Phone Number with Country Code -->
     <div class="col-md-6">
         <label>Phone Number <span class="required-star">*</span></label>
         <div class="d-flex align-items-center gap-2">
-            <!-- Custom select wrapper for country code -->
             <div class="custom-select-wrapper" style="width: 80px;">
                 <select class="input-light" name="countryCode" required>
                  <option value="" disabled selected>Select Code</option>
@@ -145,13 +233,11 @@
                  <option value="+65" <%= "+65".equals(session.getAttribute("countryCode")) ? "selected" : "" %>>+65</option>
                 </select>
             </div>
-            <!-- Phone number input -->
             <input type="text" class="form-control input-light flex-grow-1" name="Mobnbr" autocomplete="off" minlength="10" maxlength="10"
                 value="<%= session.getAttribute("Mobnbr") != null ? session.getAttribute("Mobnbr") : "" %>" required>
         </div>
         <div class="field-error" id="phoneError"></div>
     </div>
-    <!-- Email -->
     <div class="col-md-6">
         <label>Email <span class="required-star">*</span></label>
         <input type="email" class="form-control input-light" name="email" autocomplete="off" minlength="5" maxlength="40"
@@ -159,6 +245,7 @@
         <div class="field-error" id="emailError"></div>
     </div>
 </div>
+
     <!-- Gender -->
     <div class="mb-3">
         <label>Gender <span class="required-star">*</span></label><br>
@@ -167,6 +254,7 @@
         <input type="radio" name="gender" value="T" class="ms-3" <%= "T".equals(session.getAttribute("gender")) ? "checked" : "" %>> Transgender
         <div class="field-error" id="genderError"></div>
     </div>
+
     <!-- Address -->
     <div class="mb-3">
         <label>Address Line 1 <span class="required-star">*</span></label>
@@ -191,7 +279,6 @@
                 value="<%= session.getAttribute("pincode") != null ? session.getAttribute("pincode") : "" %>" required>                    
             <div class="field-error" id="pincodeError"></div>
         </div>
-    <!-- Country Dropdown -->
     <div class="col-md-4">
         <label>Country <span class="required-star">*</span></label>
         <div class="custom-select-wrapper">
@@ -213,20 +300,18 @@
         <div class="field-error" id="countryError"></div>
     </div>
     </div>
+
 <!-- Dynamic Country & State Dropdowns -->
 <div class="row mb-3">
-    <!-- State Dropdown -->
     <div class="col-md-6">
         <label>State <span class="required-star">*</span></label>
         <div class="custom-select-wrapper">
             <select class="input-light" name="state" id="stateDropdown" required>
                 <option value="" disabled <%= session.getAttribute("state") == null ? "selected" : "" %>>Select State</option>
-                <%-- Will be dynamically populated via JS --%>
             </select>
         </div>
         <div class="field-error" id="stateError"></div>
     </div>
-    <!-- City -->
     <div class="col-md-4">
         <label>City <span class="required-star">*</span></label>
         <div class="custom-select-wrapper">
@@ -237,6 +322,7 @@
         <div class="field-error" id="cityError"></div>
     </div>
 </div>
+
     <!-- Account Type & Currency -->
     <div class="row mb-3">
         <div class="col-md-6">
@@ -256,13 +342,13 @@
             <div class="field-error" id="otherCurrencyError"></div>
         </div>
     </div>
+
 <!-- ID Type & Number -->
 <div class="row mb-3">
-    <!-- ID Type -->
     <div class="col-md-6">
         <label>ID Type <span class="required-star">*</span></label>
         <div class="custom-select-wrapper">
-            <select class="input-light" name="idType" required>
+            <select class="input-light" name="idType" id="idTypeSelect" required>
                 <option value="" disabled <%= session.getAttribute("idType") == null ? "selected" : "" %>>Select ID Type</option>
                 <option value="Passport" <%= "Passport".equals(session.getAttribute("idType")) ? "selected" : "" %>>Passport</option>
                 <option value="Aadhaar Card" <%= "Aadhaar Card".equals(session.getAttribute("idType")) ? "selected" : "" %>>Aadhaar Card</option>
@@ -272,7 +358,6 @@
         </div>
         <div class="field-error" id="idTypeError"></div>
     </div>
-    <!-- ID Number -->
     <div class="col-md-6">
         <label>ID Number <span class="required-star">*</span></label>
         <input type="text" class="form-control input-light" name="idNumber" autocomplete="off" minlength="1" maxlength="20"
@@ -280,6 +365,34 @@
         <div class="field-error" id="idNumberError"></div>
     </div>
 </div>
+
+<!-- ==============================
+     ID DOCUMENT UPLOAD SECTION
+============================== -->
+<div id="idDocumentUploadSection" class="mb-3">
+    <label id="uploadDocLabel">
+        Upload <span id="uploadDocTypeName">ID</span> Document
+        <span class="required-star">*</span>
+    </label>
+    <div class="upload-box" id="uploadBox">
+        <input type="file" name="idDocument" id="idDocumentInput" accept=".pdf,.jpg,.jpeg,.png" />
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p>Click to upload or drag & drop</p>
+        <span>Accepted formats: PDF, JPG, PNG &nbsp;|&nbsp; Max size: 2MB</span>
+    </div>
+    <div id="filePreview">
+        <div class="file-info">
+            <i class="fas fa-file-alt" id="fileTypeIcon"></i>
+            <span id="fileName">filename.pdf</span>
+            <span id="fileSize" style="color:#666; font-size:12px;"></span>
+            <span class="remove-file" id="removeFileBtn" title="Remove file">
+                <i class="fas fa-times-circle"></i>
+            </span>
+        </div>
+    </div>
+    <div class="field-error" id="idDocumentError"></div>
+</div>
+
     <!-- Submit -->
     <div class="text-center mb-3">
         <button type="submit" class="btn btn-primary px-5">Submit Application</button>
@@ -333,7 +446,6 @@ const countryCodeSelect = document.querySelector("select[name='countryCode']");
 const phoneInput = document.querySelector("input[name='Mobnbr']");
 const phoneErrorDiv = document.getElementById("phoneError");
 
-/* Enforce digits + length on input */
 phoneInput.addEventListener("input", () => {
     const code = countryCodeSelect.value;
     if (!code) return;
@@ -349,13 +461,10 @@ phoneInput.addEventListener("input", () => {
     }
 });
 
-/* React when country code changes */
 countryCodeSelect.addEventListener("change", () => {
     const code = countryCodeSelect.value;
     const requiredLength = phoneLengthByCountry[code] || null;
-
     phoneInput.value = "";
-
     if (requiredLength) {
         phoneInput.setAttribute("maxlength", requiredLength);
         phoneErrorDiv.textContent = `Please enter ${requiredLength} digit phone number`;
@@ -366,7 +475,6 @@ countryCodeSelect.addEventListener("change", () => {
     }
 });
 
-/* Runtime validation for form submit */
 function validatePhoneByCountry() {
     const code = countryCodeSelect.value;
     const phone = phoneInput.value.trim();
@@ -385,23 +493,109 @@ function validatePhoneByCountry() {
 }
 
 /* ==============================
-   Inline message for Date of Birth
+   Date of Birth inline message
 ============================== */
 const dobField = document.querySelector("input[name='dob']");
 const dobErrorDiv = document.getElementById("dobError");
 if (dobField) {
     dobField.addEventListener("change", () => {
-        if (dobField.value.trim() !== "") {
-            dobErrorDiv.textContent = "";
-        }
-
-        // 👉 NEW: inline message for Country Code after DOB selection
-        if (!countryCodeSelect.value) {
-            phoneErrorDiv.textContent = "Please select country code";
-        } else {
-            phoneErrorDiv.textContent = "";
-        }
+        if (dobField.value.trim() !== "") dobErrorDiv.textContent = "";
     });
+}
+
+/* ==============================
+   ID DOCUMENT UPLOAD LOGIC
+============================== */
+const idTypeSelect     = document.getElementById("idTypeSelect");
+const idNumberField    = document.querySelector("[name='idNumber']");
+const idNumberError    = document.getElementById("idNumberError");
+const uploadSection    = document.getElementById("idDocumentUploadSection");
+const uploadDocTypeName= document.getElementById("uploadDocTypeName");
+const idDocumentInput  = document.getElementById("idDocumentInput");
+const filePreview      = document.getElementById("filePreview");
+const fileNameSpan     = document.getElementById("fileName");
+const fileSizeSpan     = document.getElementById("fileSize");
+const fileTypeIcon     = document.getElementById("fileTypeIcon");
+const removeFileBtn    = document.getElementById("removeFileBtn");
+const idDocumentError  = document.getElementById("idDocumentError");
+const MAX_FILE_SIZE    = 2 * 1024 * 1024; // 2MB
+
+// Show/hide upload section when ID Type is selected
+idTypeSelect.addEventListener("change", () => {
+    document.getElementById("idTypeError").textContent = "";
+    const selectedType = idTypeSelect.value;
+    if (selectedType) {
+        uploadDocTypeName.textContent = selectedType;
+        uploadSection.style.display = "block";
+        // Reset file if ID type changes
+        resetFileUpload();
+        // Clear ID number error and revalidate if already filled
+        const idNumberField = document.querySelector("[name='idNumber']");
+        const idNumberError = document.getElementById("idNumberError");
+        if (idNumberField && idNumberField.value.trim() !== "") {
+            validateIdNumber(idNumberField.value.trim(), selectedType, idNumberError);
+        } else {
+            idNumberError.textContent = "";
+        }
+    } else {
+        uploadSection.style.display = "none";
+    }
+});
+
+// Handle file selection
+idDocumentInput.addEventListener("change", () => {
+    const file = idDocumentInput.files[0];
+    idDocumentError.textContent = "";
+
+    if (!file) { resetFileUpload(); return; }
+
+    // Validate file type
+    const allowedTypes = ["application/pdf", "image/jpeg", "image/png"];
+    const allowedExts  = [".pdf", ".jpg", ".jpeg", ".png"];
+    const ext = file.name.substring(file.name.lastIndexOf(".")).toLowerCase();
+    if (!allowedTypes.includes(file.type) && !allowedExts.includes(ext)) {
+        idDocumentError.textContent = "Only PDF, JPG, or PNG files are allowed.";
+        resetFileUpload();
+        return;
+    }
+
+    // Validate file size
+    if (file.size > MAX_FILE_SIZE) {
+        idDocumentError.textContent = "File size must not exceed 2MB.";
+        resetFileUpload();
+        return;
+    }
+
+    // Show file preview
+    fileNameSpan.textContent = file.name;
+    fileSizeSpan.textContent = "(" + (file.size / 1024).toFixed(1) + " KB)";
+
+    // Set icon based on file type
+    if (file.type === "application/pdf" || ext === ".pdf") {
+        fileTypeIcon.className = "fas fa-file-pdf";
+        fileTypeIcon.style.color = "#dc3545";
+    } else {
+        fileTypeIcon.className = "fas fa-file-image";
+        fileTypeIcon.style.color = "#0a6ebd";
+    }
+
+    filePreview.style.display = "block";
+    document.getElementById("uploadBox").style.borderColor = "#28a745";
+    document.getElementById("uploadBox").style.background  = "#f0fff4";
+});
+
+// Remove file
+removeFileBtn.addEventListener("click", () => {
+    resetFileUpload();
+});
+
+function resetFileUpload() {
+    idDocumentInput.value = "";
+    filePreview.style.display = "none";
+    fileNameSpan.textContent  = "";
+    fileSizeSpan.textContent  = "";
+    document.getElementById("uploadBox").style.borderColor = "#0a6ebd";
+    document.getElementById("uploadBox").style.background  = "#e8f6ff";
 }
 
 /* ==============================
@@ -428,9 +622,7 @@ form.addEventListener("submit", function (e) {
                 const code = countryCodeSelect.value;
                 const requiredLength = phoneLengthByCountry[code];
                 if (phone === "") return true;
-                if (requiredLength) {
-                    return !new RegExp(`^\\d{${requiredLength}}$`).test(phone);
-                }
+                if (requiredLength) return !new RegExp(`^\\d{${requiredLength}}$`).test(phone);
                 return false;
             }
         },  
@@ -478,7 +670,40 @@ form.addEventListener("submit", function (e) {
             }
         },
         { selector: "[name='idType']", errorId: "idTypeError", message: "Please select ID type" },
-        { selector: "[name='idNumber']", errorId: "idNumberError", message: "Please enter ID number" }
+        { selector: "[name='idNumber']", errorId: "idNumberError", message: "Please enter ID number" },
+        {
+            selector: "[name='idNumber']",
+            errorId: "idNumberError",
+            message: "",
+            condition: () => {
+                const idType = idTypeSelect.value;
+                const val = document.querySelector("[name='idNumber']").value.trim();
+                const idNumberError = document.getElementById("idNumberError");
+                if (!val) return false; // already caught above
+                if (idType === "Aadhaar Card" && !/^\d{12}$/.test(val)) {
+                    idNumberError.textContent = "Aadhaar must be 12 digits";
+                    e.preventDefault(); return true;
+                } else if (idType === "PAN Card" && !/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(val)) {
+                    idNumberError.textContent = "PAN format: ABCDE1234F";
+                    e.preventDefault(); return true;
+                } else if (idType === "Passport" && !/^[A-Z]{1}[0-9]{7}$/.test(val)) {
+                    idNumberError.textContent = "Passport format: A1234567";
+                    e.preventDefault(); return true;
+                }
+                return false;
+            }
+        },
+        // ID Document upload validation
+        {
+            selector: "[name='idDocument']",
+            errorId: "idDocumentError",
+            message: "Please upload the ID document",
+            condition: () => {
+                const idType = idTypeSelect.value;
+                if (!idType) return false; // ID type not selected yet, skip
+                return !idDocumentInput.files || idDocumentInput.files.length === 0;
+            }
+        }
     ];
     for (let f of fields) {
         const el = document.querySelector(f.selector);
@@ -492,20 +717,8 @@ form.addEventListener("submit", function (e) {
 });
 
 /* ==============================
-   ID Type → ID Number inline
+   ID Number inline - clear error on input
 ============================== */
-const idTypeField = document.querySelector("[name='idType']");
-const idNumberField = document.querySelector("[name='idNumber']");
-const idNumberError = document.getElementById("idNumberError");
-if (idTypeField) {
-    idTypeField.addEventListener("change", () => {
-        document.getElementById("idTypeError").textContent = "";
-        idNumberField?.focus();
-        if (idNumberField && idNumberField.value.trim() === "") {
-            idNumberError.textContent = "Please enter ID number";
-        }
-    });
-}
 if (idNumberField) {
     idNumberField.addEventListener("input", () => {
         if (idNumberField.value.trim() !== "") idNumberError.textContent = "";
@@ -525,13 +738,12 @@ function hideModal() {
 }
 
 /* ==============================
-   Country → State → City WITH VALUE RETENTION & INLINE MESSAGES
+   Country → State → City
 ============================== */
 const savedCountry = '<%= session.getAttribute("country") != null ? session.getAttribute("country") : "" %>';
 const savedState   = '<%= session.getAttribute("state") != null ? session.getAttribute("state") : "" %>';
 const savedCity    = '<%= session.getAttribute("city") != null ? session.getAttribute("city") : "" %>';
 
-// Fetch states
 async function fetchStates(country) {
     try {
         const res = await fetch("https://countriesnow.space/api/v0.1/countries/states");
@@ -541,7 +753,6 @@ async function fetchStates(country) {
     } catch { return []; }
 }
 
-// Fetch cities
 async function fetchCities(country, state) {
     try {
         const res = await fetch("https://countriesnow.space/api/v0.1/countries/state/cities", {
@@ -554,7 +765,6 @@ async function fetchCities(country, state) {
     } catch { return []; }
 }
 
-// Load states
 async function loadStates(retain) {
     stateDropdown.innerHTML = '<option value="" disabled selected>Select State</option>';
     cityDropdown.innerHTML = '<option value="" disabled selected>Select City</option>';
@@ -571,7 +781,6 @@ async function loadStates(retain) {
     if (retain && savedState) await loadCities(true);
 }
 
-// Load cities
 async function loadCities(retain) {
     cityDropdown.innerHTML = '<option value="" disabled selected>Select City</option>';
     cityDropdown.disabled = true;
@@ -585,7 +794,6 @@ async function loadCities(retain) {
     cityDropdown.disabled = false;
 }
 
-/* Inline messages for country/state/city + Account Type check */
 countryDropdown.addEventListener("change", async () => {
     document.getElementById("countryError").textContent = "";
     document.getElementById("stateError").textContent = "Please select the State";
@@ -607,49 +815,121 @@ cityDropdown.addEventListener("change", () => {
     }
 });
 
-/* Restore State & City on reload */
 window.addEventListener("load", async () => {
     if (savedCountry) {
         countryDropdown.value = savedCountry;
         await loadStates(true);
     }
+    // Restore upload section if idType is already set in session
+    const savedIdType = idTypeSelect.value;
+    if (savedIdType) {
+        uploadDocTypeName.textContent = savedIdType;
+        uploadSection.style.display = "block";
+    }
 });
 
-/* Inline messages for radio buttons */
 const accTypeRadios = document.querySelectorAll("input[name='accType']");
 const currencyRadios = document.querySelectorAll("input[name='currency']");
 accTypeRadios.forEach(radio => {
     radio.addEventListener("change", () => {
         document.getElementById("accTypeError").textContent = "";
-        const currencySelected = document.querySelector("input[name='currency']:checked");
-        if (!currencySelected) {
-            document.getElementById("currencyError").textContent = "Please select currency";
-        }
+    });
+});
+
+currencyRadios.forEach(radio => {
+    radio.addEventListener("change", () => {
+        document.getElementById("currencyError").textContent = "";
     });
 });
 
 /* ==============================
-   Currency → ID Type inline message
+   ON BLUR VALIDATIONS
 ============================== */
-currencyRadios.forEach(radio => {
-    radio.addEventListener("change", () => {
-        document.getElementById("currencyError").textContent = "";
+document.querySelector("[name='Name']").addEventListener("blur", function() {
+    if (this.value.trim() === "") {
+        document.getElementById("nameError").textContent = "Please enter full name";
+    } else {
+        document.getElementById("nameError").textContent = "";
+    }
+});
 
-        const idTypeSelect = document.querySelector("[name='idType']");
-        const idTypeError = document.getElementById("idTypeError");
+document.querySelector("[name='dob']").addEventListener("blur", function() {
+    if (this.value.trim() === "") {
+        document.getElementById("dobError").textContent = "Please select date of birth";
+    } else {
+        document.getElementById("dobError").textContent = "";
+    }
+});
 
-        if (!idTypeSelect.value) {
-            idTypeError.textContent = "Please select ID type";
-        } else {
-            idTypeError.textContent = "";
-        }
-    });
+document.querySelector("[name='email']").addEventListener("blur", function() {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (this.value.trim() === "") {
+        document.getElementById("emailError").textContent = "Please enter valid email";
+    } else if (!emailRegex.test(this.value.trim())) {
+        document.getElementById("emailError").textContent = "Please enter valid email";
+    } else {
+        document.getElementById("emailError").textContent = "";
+    }
+});
+
+document.querySelector("[name='address1']").addEventListener("blur", function() {
+    if (this.value.trim() === "") {
+        document.getElementById("address1Error").textContent = "Please enter address";
+    } else {
+        document.getElementById("address1Error").textContent = "";
+    }
+});
+
+document.querySelector("[name='pincode']").addEventListener("blur", function() {
+    if (this.value.trim() === "") {
+        document.getElementById("pincodeError").textContent = "Please enter pincode";
+    } else {
+        document.getElementById("pincodeError").textContent = "";
+    }
+});
+
+document.querySelector("[name='idNumber']").addEventListener("blur", function() {
+    const idType = idTypeSelect.value;
+    const val = this.value.trim();
+    const idNumberError = document.getElementById("idNumberError");
+    if (!val) {
+        idNumberError.textContent = "Please enter ID number";
+        return;
+    }
+    validateIdNumber(val, idType, idNumberError);
+});
+
+/* ==============================
+   ID NUMBER FORMAT VALIDATION FUNCTION
+============================== */
+function validateIdNumber(val, idType, errorEl) {
+    if (idType === "Aadhaar Card" && !/^\d{12}$/.test(val)) {
+        errorEl.textContent = "Aadhaar must be 12 digits";
+    } else if (idType === "PAN Card" && !/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(val)) {
+        errorEl.textContent = "PAN format: ABCDE1234F";
+    } else if (idType === "Passport" && !/^[A-Z]{1}[0-9]{7}$/.test(val)) {
+        errorEl.textContent = "Passport format: A1234567";
+    } else {
+        errorEl.textContent = "";
+    }
+}
+
+/* ==============================
+   INPUT RESTRICTIONS
+============================== */
+// Name: letters and spaces only
+document.querySelector("[name='Name']").addEventListener("input", function() {
+    this.value = this.value.replace(/[^a-zA-Z\s]/g, "");
+});
+
+// Pincode: digits only
+document.querySelector("[name='pincode']").addEventListener("input", function() {
+    this.value = this.value.replace(/\D/g, "");
 });
 
 function showPageLoader() {
     document.getElementById("pageLoader").style.display = "table";
 }
-
 </script>
 
 <%-- Response Modal --%>
